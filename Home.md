@@ -1,5 +1,9 @@
 ## Home
 
+### About
+
+OvoPlayer is a free multi-platform music manager and player
+
 ### Build
 - [Needed tools](Build-deps)
 - [Getting source code](Get-Source)
