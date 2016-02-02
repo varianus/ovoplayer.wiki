@@ -9,6 +9,7 @@ The communication is bidirectional
 The network protocol is made of structured messages. 
 Each message is prefixed by its length, excluding the length itself.
 
+#### <a id="size"> Message length
 To avoid sending binary data, length is defined as a 24-bit unsigned integer. This 3-byte integer is then encoded in Base64, so it became a 4 byte ASCII string.
 
 For example you have to send a message which length is **6867**.<br/> 
@@ -24,20 +25,93 @@ When the peer receive the message, it will read the first four chars. The proces
 Messages are text based and UTF-8 encoded.
 
 
-
     <size><category>:<command>[=params]
 
 where:
 
-- "size" is a 4 byte ASCII string
+- "size" - 4 byte ASCII string. It contains the length of the message, see ["Message length"](#size) for definitions
  
-- "category" Categories
+- "category" - a variable length string, delimited by a colon. 
 
-- "command" - Command
+- "command" - a variable length string. 
 
-- "params2
-
-- []()
+- "params
 
 
-#### Developer  information
+## Defined messages
+
+
+### CATEGORY_ACTION = 'action'
+
+This category contains basic playback controls. 
+This messages are sent from the client to the player
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**COMMAND_PLAY**<br>'play'| Start playing current song or resume pause playback.|none 
+**COMMAND_STOP**<br>'stop'| Stop playing|none
+**COMMAND_PAUSE**<br/>'pause' | Pause current song playback|none
+**COMMAND_PLAYPAUSE**<br/>'playpause' | Switch between playing and paused state|none
+**COMMAND_NEXT**<br/>'next' | Skip to next song in playlist|none
+**COMMAND_PREVIOUS**<br/>'previous' | Skip to previous song in playlist|none
+**COMMAND_SEEK_P**<br/>'seek+' | Skip 10 seconds forward in current song|none
+**COMMAND_SEEK_M**<br/>'seek-' | Skip 10 seconds backward in current song|none
+**COMMAND_SEEK**<br/>'seek' | Skip to a new position in current song.|New position in seconds
+**COMMAND_SETVOL**<br/>'vol' | Set current playback volume.|New volume in the range 1..256.
+**COMMAND_MUTE**<br/>'mute' | Mute player while continuing playback|none
+**COMMAND_UNMUTE**<br/>'unmute' | Unmute player|none
+<br/>
+
+### CATEGORY_FILE = 'file'
+
+This category contains command for adding songs to current playlist. 
+This messages are sent from the client to the player.
+
+All commands in this category requires a filename in the parameter field.
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**COMMAND_ENQUEUE**<br/>'e'| Add the song at the end of current playlist.|File name
+**COMMAND_CLEAR_AND_PLAY**<br/>p'|Clear current playlist, add the song and start playing.|File name
+**COMMAND_ENQUEUE_AND_PLAY**<br/>'x'|Add the song at the end of current playlist and begin playing it.|File name
+
+<br/>
+###   CATEGORY_APP = 'app';  
+This category contains commands to control player.
+This messages are sent from the client to the player.
+Commands in this category do no have parameters.
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**COMMAND_ACTIVATE**<br/>'activate'|Bring player to front on desktop|none
+**COMMAND_QUIT **<br/>'quit'|Exit player|none
+**COMMAND_CLOSE**<br/>'close'|Close player window|none
+<br/>
+
+###   CATEGORY_REQUEST = 'req'
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**INFO_ENGINE_STATE**<br/>'state' | Get  player state|none 
+**INFO_POSITION**<br/>'pos' | Get current song position |none 
+**INFO_VOLUME**<br/>'vol' | Get current volume|none 
+**INFO_METADATA**<br/>'meta' | Get (metadata)[#metadata] for a song|*optional:*  
+**INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
+**INFO_COVERURL**<br/>'coverurl' | Get a 
+**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
+**INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist (metadata)[#metadata]|none
+
+<br/>
+###   CATEGORY_INFORMATION = 'info'
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**INFO_ENGINE_STATE**<br/>'state' | Get  player state|none 
+**INFO_POSITION**<br/>'pos' | Get current song position |none 
+**INFO_VOLUME**<br/>'vol' | Get current volume|none 
+**INFO_METADATA**<br/>'meta' | Get (metadata)[#metadata] for a song|*optional:*  
+**INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
+**INFO_COVERURL**<br/>'coverurl' | Get a 
+**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
+**INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist (metadata)[#metadata]|none
+
