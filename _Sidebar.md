@@ -4,7 +4,7 @@
     - [Needed tools](Build-deps)
     - [Getting source code](Get-Source)
     - [Compiling](Compiling)
-    - [Remote control protocol](NetProtol)
+    - [Remote control protocol](NetProtocol)
 
 - Install
      - [Download pre-made binary](Downloads)
