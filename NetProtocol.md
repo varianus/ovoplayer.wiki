@@ -33,9 +33,9 @@ where:
  
 - "category" - a variable length string, delimited by a colon. 
 
-- "command" - a variable length string. 
+- "command" - a variable length string. If command contain parameter, it is delimited by a equal sign. 
 
-- "params
+- "params" - a variable length string, representing a text o a number
 
 
 ## Defined messages
@@ -95,10 +95,10 @@ Command<br>value|Description|Parameter
 **INFO_ENGINE_STATE**<br/>'state' | Get  player state|none 
 **INFO_POSITION**<br/>'pos' | Get current song position |none 
 **INFO_VOLUME**<br/>'vol' | Get current volume|none 
-**INFO_METADATA**<br/>'meta' | Get [metadata](#metadata) for a song|*optional:*  
+**INFO_METADATA**<br/>'meta' | Get [metadata](#metadata) for a song|*optional number:*<br/>index of requested song in current playlist. If missing use current song
 **INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
-**INFO_COVERURL**<br/>'coverurl' | Get a 
-**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
+**INFO_COVERURL**<br/>'coverurl' | Get a file name for current song cover image|none 
+**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|none
 **INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
 
 <br/>
@@ -114,3 +114,22 @@ Command<br>value|Description|Parameter
 **INFO_COVERURL**<br/>'coverurl' | Image file name |*String:*<br/>Name of the file which contains cover for current image. If image is contained in song tags, a temporary file will be created.
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
 **INFO_FULLPLAYLIST**<br/>'playlist' | Current playlist|[playlist](#playlist)
+
+
+
+#### <a id="metadata"> Metadata
+	Tags.id N
+	Tags.FileName
+	Tags.Album             
+	Tags.AlbumArtist
+	Tags.Artist          
+	Tags.Comment
+	Tags.Duration N
+	Tags.Genre           
+	Tags.Title
+	Tags.TrackString
+	Tags.Year          
+
+#### <a id="playlist"> Playlist
+	Count
+ 	Array of metadata
