@@ -56,8 +56,8 @@ Command<br>value|Description|Parameter
 **COMMAND_PREVIOUS**<br/>'previous' | Skip to previous song in playlist|none
 **COMMAND_SEEK_P**<br/>'seek+' | Skip 10 seconds forward in current song|none
 **COMMAND_SEEK_M**<br/>'seek-' | Skip 10 seconds backward in current song|none
-**COMMAND_SEEK**<br/>'seek' | Skip to a new position in current song.|New position in seconds
-**COMMAND_SETVOL**<br/>'vol' | Set current playback volume.|New volume in the range 1..256.
+**COMMAND_SEEK**<br/>'seek' | Skip to a new position in current song.|*number:*<br/> New position in seconds
+**COMMAND_SETVOL**<br/>'vol' | Set current playback volume.|*number:*<br/> New volume in the range 1..256.
 **COMMAND_MUTE**<br/>'mute' | Mute player while continuing playback|none
 **COMMAND_UNMUTE**<br/>'unmute' | Unmute player|none
 <br/>
@@ -71,9 +71,9 @@ All commands in this category requires a filename in the parameter field.
 
 Command<br>value|Description|Parameter
 -------|-----------|-------
-**COMMAND_ENQUEUE**<br/>'e'| Add the song at the end of current playlist.|File name
-**COMMAND_CLEAR_AND_PLAY**<br/>p'|Clear current playlist, add the song and start playing.|File name
-**COMMAND_ENQUEUE_AND_PLAY**<br/>'x'|Add the song at the end of current playlist and begin playing it.|File name
+**COMMAND_ENQUEUE**<br/>'e'| Add the song at the end of current playlist.|*String:* <br/>File name
+**COMMAND_CLEAR_AND_PLAY**<br/>p'|Clear current playlist, add the song and start playing.|*String:*<br/> File name
+**COMMAND_ENQUEUE_AND_PLAY**<br/>'x'|Add the song at the end of current playlist and begin playing it.|*String:*<br/> File name
 
 <br/>
 ###   CATEGORY_APP = 'app';  
@@ -84,7 +84,7 @@ Commands in this category do no have parameters.
 Command<br>value|Description|Parameter
 -------|-----------|-------
 **COMMAND_ACTIVATE**<br/>'activate'|Bring player to front on desktop|none
-**COMMAND_QUIT **<br/>'quit'|Exit player|none
+**COMMAND_QUIT**<br/>'quit'|Exit player|none
 **COMMAND_CLOSE**<br/>'close'|Close player window|none
 <br/>
 
@@ -95,23 +95,22 @@ Command<br>value|Description|Parameter
 **INFO_ENGINE_STATE**<br/>'state' | Get  player state|none 
 **INFO_POSITION**<br/>'pos' | Get current song position |none 
 **INFO_VOLUME**<br/>'vol' | Get current volume|none 
-**INFO_METADATA**<br/>'meta' | Get (metadata)[#metadata] for a song|*optional:*  
+**INFO_METADATA**<br/>'meta' | Get [metadata](#metadata) for a song|*optional:*  
 **INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
 **INFO_COVERURL**<br/>'coverurl' | Get a 
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
-**INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist (metadata)[#metadata]|none
+**INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
 
 <br/>
 ###   CATEGORY_INFORMATION = 'info'
 
 Command<br>value|Description|Parameter
 -------|-----------|-------
-**INFO_ENGINE_STATE**<br/>'state' | Get  player state|none 
-**INFO_POSITION**<br/>'pos' | Get current song position |none 
-**INFO_VOLUME**<br/>'vol' | Get current volume|none 
-**INFO_METADATA**<br/>'meta' | Get (metadata)[#metadata] for a song|*optional:*  
-**INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
-**INFO_COVERURL**<br/>'coverurl' | Get a 
+**INFO_ENGINE_STATE**<br/>'state' | Player state|*number:*<br/>  0 = Stopped / Idle <br/>1 = Playing<br/>2 = Paused <br/>
+**INFO_POSITION**<br/>'pos' | Song position |*number:*<br/>Song position in milliseconds
+**INFO_VOLUME**<br/>'vol' | Volume|*number:*<br/>volume in the range 1..256.
+**INFO_METADATA**<br/>'meta' | [metadata](#metadata) for song|[metadata](#metadata) 
+**INFO_PLAYLISTCOUNT**<br/>'count' | Songs in current playlist|*number:*<br/>Count
+**INFO_COVERURL**<br/>'coverurl' | Image file name |*String:*<br/>Name of the file which contains cover for current image. If image is contained in song tags, a temporary file will be created.
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
-**INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist (metadata)[#metadata]|none
-
+**INFO_FULLPLAYLIST**<br/>'playlist' | Current playlist|[playlist](#playlist)
