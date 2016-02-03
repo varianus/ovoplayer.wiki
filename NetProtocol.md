@@ -1,4 +1,4 @@
-## *NOTE: This in only a draft. Network protocol is still under development.
+## *NOTE: This in only a draft. Network protocol is still under development.*
 
 ### Introduction
 
@@ -9,7 +9,7 @@ The communication is bidirectional
 The network protocol is made of structured messages. 
 Each message is prefixed by its length, excluding the length itself.
 
-#### <a id="size"> Message length
+#### <a id="size"> Message length </a>
 To avoid sending binary data, length is defined as a 24-bit unsigned integer. This 3-byte integer is then encoded in Base64, so it became a 4 byte ASCII string.
 
 For example you have to send a message which length is **6867**.<br/> 
@@ -125,7 +125,7 @@ Command<br>value|Description|Parameter
 
 
 
-#### <a id="metadata"> Metadata
+#### <a id="metadata"> Metadata </a>
 	Tags.id N
 	Tags.FileName
 	Tags.Album             
@@ -138,6 +138,6 @@ Command<br>value|Description|Parameter
 	Tags.TrackString
 	Tags.Year          
 
-#### <a id="playlist"> Playlist
+#### <a id="playlist"> Playlist </a>
 	Count
  	Array of metadata
