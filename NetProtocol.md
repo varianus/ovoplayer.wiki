@@ -40,7 +40,15 @@ where:
 
 ## Defined messages
 
+### CATEGORY_CONFIG = 'cfg'
 
+This category contains commands to configure current connection. 
+
+Command<br>value|Description|Parameter
+-------|-----------|-------
+**COMMAND_SIZEMODE**<br>'size'| Choose how to count message length|*number:*<br/>  0 = Message length is expressed in byte (default) <br/>1 = Message length is expressed in UTF8 chars (Android mode)
+
+<br/>
 ### CATEGORY_ACTION = 'action'
 
 This category contains basic playback controls. 
@@ -98,7 +106,7 @@ Command<br>value|Description|Parameter
 **INFO_METADATA**<br/>'meta' | Get [metadata](#metadata) for a song|*optional number:*<br/>index of requested song in current playlist. If missing use current song
 **INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
 **INFO_COVERURL**<br/>'coverurl' | Get a file name for current song cover image|none 
-**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|none
+**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|*optional:*<br/>Desired size of image in pixel, format <width>x<heigth>
 **INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
 
 <br/>
