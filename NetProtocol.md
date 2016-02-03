@@ -9,7 +9,7 @@ The communication is bidirectional
 The network protocol is made of structured messages. 
 Each message is prefixed by its length, excluding the length itself.
 
-#### <a id="size"> Message length </a>
+<h4 id="size">Message length</h4>
 To avoid sending binary data, length is defined as a 24-bit unsigned integer. This 3-byte integer is then encoded in Base64, so it became a 4 byte ASCII string.
 
 For example you have to send a message which length is **6867**.<br/> 
@@ -106,7 +106,7 @@ Command<br>value|Description|Parameter
 **INFO_METADATA**<br/>'meta' | Get [metadata](#metadata) for a song|*optional number:*<br/>index of requested song in current playlist. If missing use current song
 **INFO_PLAYLISTCOUNT**<br/>'count' | Get number of songs in current playlist|none 
 **INFO_COVERURL**<br/>'coverurl' | Get a file name for current song cover image|none 
-**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|*optional:*<br/>Desired size of image in pixel, format <width>x<heigth>
+**INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|*optional:*<br/>Desired size of image in pixel, format \<width\>x\<height\>
 **INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
 
 <br/>
@@ -125,7 +125,7 @@ Command<br>value|Description|Parameter
 
 
 
-#### <a id="metadata"> Metadata </a>
+<h4 id="metadata">Metadata</h4>
 	Tags.id N
 	Tags.FileName
 	Tags.Album             
@@ -138,6 +138,6 @@ Command<br>value|Description|Parameter
 	Tags.TrackString
 	Tags.Year          
 
-#### <a id="playlist"> Playlist </a>
+<h4 id="playlist">Playlist</h4>
 	Count
  	Array of metadata
