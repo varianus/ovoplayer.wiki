@@ -6,10 +6,13 @@ Ovoplayer support remote control over a TCP/IP connection, with notifications of
 
 The communication is bidirectional
 
-The network protocol is made of structured messages. 
-Each message is prefixed by its length, excluding the length itself.
+The network protocol is made of structured messages.
 
 <h4 id="size">Message length</h4>
+Each message is prefixed by its length, excluding the length field itself. The length could be expressed in bytes (default) or UTF8 chars as needed, for example, by Android.
+
+Messages sent to server must always contain length expressed in bytes. Length of messages sent from server depends on value passed to **CATEGORY_CONFIG:COMMAND_SIZEMODE** command.
+
 To avoid sending binary data, length is defined as a 24-bit unsigned integer. This 3-byte integer is then encoded in Base64, so it became a 4 byte ASCII string.
 
 For example you have to send a message which length is **6867**.<br/> 
@@ -56,7 +59,7 @@ This messages are sent from the client to the player
 
 Command<br>value|Description|Parameter
 -------|-----------|-------
-**COMMAND_PLAY**<br>'play'| Start playing current song or resume pause playback.|none 
+**COMMAND_PLAY**<br>'play'| Start playing current song or resume pause playback.|*optional number:*<br/>index of song to play in current playlist
 **COMMAND_STOP**<br>'stop'| Stop playing|none
 **COMMAND_PAUSE**<br/>'pause' | Pause current song playback|none
 **COMMAND_PLAYPAUSE**<br/>'playpause' | Switch between playing and paused state|none
