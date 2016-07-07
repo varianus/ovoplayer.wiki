@@ -8,7 +8,7 @@ In order to build OvoPlayer you need to install both compiler and IDE.
 
 Versions currently used in development environment are:
  - **Free Pascal 3.1.1** (trunk version from svn)
- - **Lazarus 1.5.0** (trunk version from svn)
+ - **Lazarus 1.7.0** (trunk version from svn)
 
 I'm using unstable version of compiler and IDE because they contains some improvements on handling Unicode chars on tags readings.
 
