@@ -22,6 +22,7 @@ The output is a string containing the four ASCII characters **"ABrT"**. So the m
 
 When the peer receive the message, it will read the first four chars. The process is reversed, so the application knows how many chars it must read to get the full message.
 
+The maximum message size is 16 Mb ( 2<sup>24</sup> bit = 16,777,216 bytes).
 
 #### Message structure
 
@@ -52,6 +53,7 @@ Command<br>value|Description|Parameter
 **COMMAND_SIZEMODE**<br>'size'| Choose how to count message length|*number:*<br/>  0 = Message length is expressed in byte (default) <br/>1 = Message length is expressed in UTF8 chars (Android mode)
 
 <br/>
+
 ### CATEGORY_ACTION = 'action'
 
 This category contains basic playback controls. 
@@ -87,6 +89,7 @@ Command<br>value|Description|Parameter
 **COMMAND_ENQUEUE_AND_PLAY**<br/>'x'|Add the song at the end of current playlist and begin playing it.|*String:*<br/> File name
 
 <br/>
+
 ###   CATEGORY_APP = 'app';  
 This category contains commands to control player.
 This messages are sent from the client to the player.
@@ -113,6 +116,7 @@ Command<br>value|Description|Parameter
 **INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
 
 <br/>
+
 ###   CATEGORY_INFORMATION = 'info'
 
 Command<br>value|Description|Parameter
@@ -126,21 +130,21 @@ Command<br>value|Description|Parameter
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
 **INFO_FULLPLAYLIST**<br/>'playlist' | Current playlist|[playlist](#playlist)
 
-
-
 <h4 id="metadata">Metadata</h4>
-	Tags.id N
-	Tags.FileName
-	Tags.Album             
-	Tags.AlbumArtist
-	Tags.Artist          
-	Tags.Comment
-	Tags.Duration N
-	Tags.Genre           
-	Tags.Title
-	Tags.TrackString
-	Tags.Year          
+
+-	Tags.id
+-	Tags.FileName
+-	Tags.Album             
+-	Tags.AlbumArtist
+-	Tags.Artist          
+-	Tags.Comment
+-	Tags.Duration
+-	Tags.Genre           
+-	Tags.Title
+-	Tags.TrackString
+-	Tags.Year          
 
 <h4 id="playlist">Playlist</h4>
-	Count
- 	Array of metadata
+
+-	Count
+- 	Array of metadata
