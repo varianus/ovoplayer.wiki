@@ -73,6 +73,7 @@ Command<br>value|Description|Parameter
 **COMMAND_SETVOL**<br/>'vol' | Set current playback volume.|*number:*<br/> New volume in the range 1..256.
 **COMMAND_MUTE**<br/>'mute' | Mute player while continuing playback|none
 **COMMAND_UNMUTE**<br/>'unmute' | Unmute player|none
+**COMMAND_LOOP**<br/>'loop' | change repeat mode|*number:*<br/>0 = None<br/> 1 = Repeat track<br/>2 = Repeat album<br/>3 = Repeat playList
 <br/>
 
 ### CATEGORY_FILE = 'file'
@@ -103,6 +104,8 @@ Command<br>value|Description|Parameter
 <br/>
 
 ###   CATEGORY_REQUEST = 'req'
+This category contains commands to ask player for information about itself or songs.
+Usually the player will replay with the same command in the "info" category (see below).
 
 Command<br>value|Description|Parameter
 -------|-----------|-------
@@ -114,7 +117,7 @@ Command<br>value|Description|Parameter
 **INFO_COVERURL**<br/>'coverurl' | Get a file name for current song cover image|none 
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song|*optional:*<br/>Desired size of image in pixel, format \<width\>x\<height\>
 **INFO_FULLPLAYLIST**<br/>'playlist' | Get current playlist [metadata](#metadata)|none
-
+**INFO_LOOP**<br/>'loop' | Get current repeat mode|*number:*<br/>0 = None<br/> 1 = Repeat track<br/>2 = Repeat album<br/>3 = Repeat playList
 <br/>
 
 ###   CATEGORY_INFORMATION = 'info'
@@ -129,6 +132,8 @@ Command<br>value|Description|Parameter
 **INFO_COVERURL**<br/>'coverurl' | Image file name |*String:*<br/>Name of the file which contains cover for current image. If image is contained in song tags, a temporary file will be created.
 **INFO_COVERIMG**<br/>'coverimg' | Get cover of current song
 **INFO_FULLPLAYLIST**<br/>'playlist' | Current playlist|[playlist](#playlist)
+**INFO_LOOP**<br/>'loop' | Current repeat mode|*number:*<br/>0 = None<br/> 1 = Repeat track<br/>2 = Repeat album<br/>3 = Repeat playList
+<br/>
 
 <h4 id="metadata">Metadata</h4>
 
