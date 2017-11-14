@@ -54,7 +54,7 @@ Command<br>value|Description|Parameter
 
 <br/>
 
-### CATEGORY_ACTION = 'action'
+### CATEGORY_ACTION = 'act'
 
 This category contains basic playback controls. 
 This messages are sent from the client to the player
@@ -76,7 +76,7 @@ Command<br>value|Description|Parameter
 **COMMAND_LOOP**<br/>'loop' | change repeat mode|*number:*<br/>0 = None<br/> 1 = Repeat track<br/>2 = Repeat album<br/>3 = Repeat playList
 <br/>
 
-### CATEGORY_FILE = 'file'
+### CATEGORY_FILE = 'fil'
 
 This category contains command for adding songs to current playlist. 
 This messages are sent from the client to the player.
@@ -120,7 +120,7 @@ Command<br>value|Description|Parameter
 **INFO_LOOP**<br/>'loop' | Get current repeat mode|*number:*<br/>0 = None<br/> 1 = Repeat track<br/>2 = Repeat album<br/>3 = Repeat playList
 <br/>
 
-###   CATEGORY_INFORMATION = 'info'
+###   CATEGORY_INFORMATION = 'inf'
 
 Command<br>value|Description|Parameter
 -------|-----------|-------
@@ -136,18 +136,35 @@ Command<br>value|Description|Parameter
 <br/>
 
 <h4 id="metadata">Metadata</h4>
+Metadata structure contains the audio tags extracted from the track file. 
 
--	Tags.id
--	Tags.FileName
--	Tags.Album             
--	Tags.AlbumArtist
--	Tags.Artist          
--	Tags.Comment
--	Tags.Duration
--	Tags.Genre           
--	Tags.Title
--	Tags.TrackString
--	Tags.Year          
+Metadata are text based and UTF-8 encoded with this structure:
+
+    <totalsize><fieldsize>fieldvalue<fieldsize>fieldvalue<fieldsize>fieldvalue ...
+
+where:
+
+- "totalsize" - 4 byte ASCII string. It contains the total length of the structure, see ["Message length"](#size) for definitions
+- "fieldsize" - 4 byte ASCII string. It contains the length of the field value 
+- fieldvalue  - A variable length string containing field value. May be missing if "fieldsize" is equal to AAAA, which means 0 in this protocol.
+
+Metadata contains all the following field in this exact order:
+
+Field|Description
+-------|-----------
+index | Index in current playlist of this track
+id |  ID of this track on medialibrary DB 
+FileName | Absolute name of this file on server file system)
+Album | Album containing this track
+AlbumArtist | Album Artist
+Artist | Artist 
+Comment | comment included in this track
+Duration | duration in milliseconds
+Genre | Genre string
+Title | 
+TrackString | track number in album
+Year |
+
 
 <h4 id="playlist">Playlist</h4>
 
